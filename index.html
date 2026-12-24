@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerador de currículo</title>
+  <meta name="description" content="Preencha o formulário, veja a prévia ao vivo e salve em PDF.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-content">
+    <section class="curriculo-section tool-section">
+      <div class="curriculo-intro">
+        <h1>Gerador de Currículo Online</h1>
+        <p class="tool-lead">Preencha o formulário e acompanhe a prévia do seu currículo em tempo real. Quando estiver pronto, use Ctrl+P (ou Cmd+P) pra salvar como PDF.</p>
+      </div>
+      <div class="curriculo-layout">
+        <form id="curriculoForm" class="curriculo-form-panel tool-card" onsubmit="return false;">
+          <div class="curriculo-form-section">
+            <h2>Dados Pessoais</h2>
+            <div class="tool-field">
+              <label for="nomeCompleto">Nome completo</label>
+              <input type="text" id="nomeCompleto" class="tool-input" placeholder="Ex: Maria da Silva">
+            </div>
+            <div class="tool-field">
+              <label for="cargoTitulo">Cargo / título profissional</label>
+              <p class="curriculo-hint">A vaga que você busca — pode colocar mesmo que nunca tenha atuado nela.</p>
+              <input type="text" id="cargoTitulo" class="tool-input" placeholder="Ex: Analista de Marketing">
+            </div>
+            <div class="tool-field">
+              <label for="email">E-mail</label>
+              <p class="curriculo-hint">Use um e-mail sério, com seu nome. Se ainda não tiver, crie um gratuito antes de enviar o currículo.</p>
+              <input type="email" id="email" class="tool-input" placeholder="Ex: maria@email.com">
+            </div>
+            <div class="tool-field">
+              <label for="telefone">Telefone</label>
+              <input type="text" id="telefone" class="tool-input" placeholder="Ex: (11) 91234-5678">
+            </div>
+            <div class="tool-field">
+              <label for="cidadeUf">Cidade / UF</label>
+              <input type="text" id="cidadeUf" class="tool-input" placeholder="Ex: São Paulo, SP">
+            </div>
+            <div class="tool-field">
+              <label for="linkedin">LinkedIn (opcional)</label>
+              <input type="text" id="linkedin" class="tool-input" placeholder="Ex: linkedin.com/in/mariasilva">
+            </div>
+            <div class="tool-field">
+              <label for="portfolio">Site / portfólio (opcional)</label>
+              <input type="text" id="portfolio" class="tool-input" placeholder="Ex: mariasilva.com.br">
+            </div>
+          </div>
+          <div class="curriculo-form-section">
+            <h2>Objetivo Profissional</h2>
+            <p class="curriculo-hint">Ideal pra quem está buscando o primeiro emprego: diga o que você procura, mesmo sem experiência ainda.</p>
+            <div class="tool-field">
+              <label for="objetivo">Objetivo <span class="curriculo-opcional">(opcional)</span></label>
+              <textarea id="objetivo" class="tool-input" rows="2" placeholder="Ex: Buscar minha primeira oportunidade profissional, com disposição para aprender e crescer na empresa."></textarea>
+              <button type="button" class="curriculo-exemplo-btn" data-target="objetivo" data-exemplo="Busco minha primeira oportunidade profissional, com disposição para aprender rápido, comprometimento e vontade de crescer dentro da empresa.">Usar exemplo</button>
+            </div>
+          </div>
+          <div class="curriculo-form-section">
+            <h2>Resumo Profissional</h2>
+            <div class="tool-field">
+              <label for="resumo">Resumo <span class="curriculo-opcional">(opcional)</span></label>
+              <textarea id="resumo" class="tool-input" rows="4" placeholder="Um resumo curto sobre sua trajetória e principais qualificações"></textarea>
+              <button type="button" class="curriculo-exemplo-btn" data-target="resumo" data-exemplo="Profissional dedicado(a) e pontual, com facilidade de aprendizado e boa comunicação. Busco colocar em prática minhas habilidades e contribuir com resultados para a equipe.">Usar exemplo</button>
+            </div>
+          </div>
+          <div class="curriculo-form-section">
+            <div class="curriculo-section-header">
+              <h2>Experiências Profissionais <span class="curriculo-opcional">(opcional)</span></h2>
+              <button type="button" id="addExperiencia" class="tool-btn-outline curriculo-add-btn">
+                <svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;vertical-align:-.15em"><path d="M5 12h14M12 5v14"/></svg> Adicionar experiência
+              </button>
+            </div>
+            <p class="curriculo-hint">Sem experiência ainda? Sem problema — você pode pular esta seção ou contar sobre estágio, curso técnico, trabalho voluntário ou tarefas que mostrem responsabilidade.</p>
+            <div id="experienciasContainer"></div>
+          </div>
+          <div class="curriculo-form-section">
+            <div class="curriculo-section-header">
+              <h2>Formação</h2>
+              <button type="button" id="addFormacao" class="tool-btn-outline curriculo-add-btn">
+                <svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;vertical-align:-.15em"><path d="M5 12h14M12 5v14"/></svg> Adicionar formação
+              </button>
+            </div>
+            <p class="curriculo-hint">Ensino médio completo já é uma formação válida pra colocar aqui — não precisa ter curso técnico ou faculdade.</p>
+            <div id="formacaoContainer"></div>
+          </div>
+          <div class="curriculo-form-section">
+            <h2>Habilidades</h2>
+            <p class="curriculo-hint">Não precisa ser curso ou certificado: qualidades como pontualidade e trabalho em equipe também contam.</p>
+            <div class="tool-field">
+              <label for="habilidades">Separadas por vírgula</label>
+              <textarea id="habilidades" class="tool-input" rows="2" placeholder="Ex: Excel, Liderança, Gestão de projetos"></textarea>
+              <button type="button" class="curriculo-exemplo-btn" data-target="habilidades" data-exemplo="Pontualidade, Trabalho em equipe, Atendimento ao cliente, Informática básica, Vontade de aprender">Usar exemplo</button>
+            </div>
+          </div>
+          <div class="curriculo-form-section">
+            <h2>Idiomas <span class="curriculo-opcional">(opcional)</span></h2>
+            <p class="curriculo-hint">Só coloque os que você realmente conhece, mesmo que básico. Pode deixar em branco se preferir.</p>
+            <div class="tool-field">
+              <label for="idiomas">Separados por vírgula, nível opcional</label>
+              <textarea id="idiomas" class="tool-input" rows="2" placeholder="Ex: Inglês (avançado), Espanhol (básico)"></textarea>
+            </div>
+          </div>
+        </form>
+        <div class="curriculo-preview-panel">
+          <div class="curriculo-preview-toolbar">
+            <button type="button" id="btnImprimir" class="tool-btn">
+              <svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;vertical-align:-.15em"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg> Salvar como PDF / Imprimir
+            </button>
+          </div>
+          <div id="curriculoPreview" class="curriculo-preview"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="curriculo.js"></script>
+</body>
+</html>

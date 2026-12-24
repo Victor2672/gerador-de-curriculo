@@ -1,0 +1,641 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0d0d0d; color: #e4e4e7; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; }
+:focus-visible { outline: 2px solid #4ade80; outline-offset: 2px; }
+[hidden] { display: none !important; }
+:root {
+  --tool-card-bg: #161616;
+  --tool-border: rgba(255,255,255,0.08);
+  --tool-input-bg: #0d0d0d;
+  --tool-text: #e4e4e7;
+  --tool-muted: #a1a1aa;
+  --tool-accent: #16a34a;
+  --tool-accent-hover: #15803d;
+  --tool-result-bg: rgba(22,163,74,0.08);
+  --tool-result-border: rgba(22,163,74,0.22);
+}
+
+.tool-section {
+  padding: 60px 20px 90px;
+}
+
+.tool-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--tool-card-bg);
+  border: 1px solid var(--tool-border);
+  border-radius: 16px;
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.tool-card h1 {
+  font-size: 1.6rem;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.tool-lead {
+  color: var(--tool-muted);
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+/* =========================
+   CAMPOS
+========================= */
+
+.tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.tool-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tool-muted);
+}
+
+.tool-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--tool-border);
+  background: var(--tool-input-bg);
+  color: var(--tool-text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.tool-input:focus {
+  outline: none;
+  border-color: var(--tool-accent);
+}
+
+.tool-input::placeholder {
+  color: var(--tool-muted);
+}
+
+/* select precisa de um pouco mais de padding à direita pra não colar na seta nativa */
+select.tool-input {
+  padding-right: 30px;
+}
+
+/* =========================
+   BOTÃO DE AÇÃO
+========================= */
+
+.tool-btn {
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--tool-accent);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.tool-btn:hover { background: var(--tool-accent-hover); }
+.tool-btn:active { transform: scale(0.98); }
+
+/* =========================
+   RESULTADO
+========================= */
+
+.tool-result {
+  margin-top: 22px;
+  padding: 18px 18px;
+  border-radius: 12px;
+  background: var(--tool-result-bg);
+  border: 1px solid var(--tool-result-border);
+  text-align: left;
+}
+
+.tool-result p {
+  color: var(--tool-text);
+  font-size: 0.92rem;
+  margin: 6px 0;
+}
+
+.tool-result strong,
+.tool-result span:not(.tool-result-label) {
+  color: var(--tool-accent);
+  font-weight: 700;
+}
+
+.tool-result h2 {
+  font-size: 1.25rem;
+  color: #ffffff;
+  margin: 10px 0 4px;
+}
+
+.tool-result:empty { display: none; }
+
+/* =========================
+   BOTÃO SECUNDÁRIO (outline)
+========================= */
+
+.tool-btn-outline {
+  padding: 13px 20px;
+  border: 1px solid var(--tool-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tool-text);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.tool-btn-outline:hover {
+  border-color: var(--tool-accent);
+  color: var(--tool-accent);
+}
+
+/* Linha com vários botões lado a lado (ex.: Iniciar/Pausar/Resetar) */
+.tool-buttons-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.tool-buttons-row .tool-btn,
+.tool-buttons-row .tool-btn-outline {
+  flex: 1;
+  min-width: 90px;
+}
+
+/* =========================
+   CHECKBOX / RANGE
+   accent-color já tinge nativamente o thumb/trilho/marca de check em
+   todos os browsers modernos — sem precisar recriar aparência manual.
+========================= */
+
+.tool-card input[type="checkbox"],
+.tool-card input[type="radio"] {
+  accent-color: var(--tool-accent);
+  width: 16px;
+  height: 16px;
+}
+
+.tool-card input[type="range"].tool-input {
+  padding: 0;
+  border: none;
+  background: transparent;
+  accent-color: var(--tool-accent);
+  height: 20px;
+}
+
+.tool-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  text-align: left;
+}
+
+.tool-checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--tool-text);
+}
+
+.tool-range-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.85rem;
+  color: var(--tool-muted);
+  font-weight: 600;
+}
+
+.tool-range-row span {
+  color: var(--tool-accent);
+  font-weight: 700;
+}
+
+/* =========================
+   TELAS PEQUENAS
+========================= */
+
+@media (max-width: 480px) {
+  .tool-section { padding: 40px 16px 70px; }
+  .tool-card { padding: 24px 18px; border-radius: 14px; }
+  .tool-card h1 { font-size: 1.3rem; }
+}
+
+.tool-subcard { background: var(--tool-input-bg); border: 1px solid var(--tool-border); border-radius: 12px; padding: 20px; }
+.curriculo-section {
+  padding-top: 50px;
+}
+
+.curriculo-intro {
+  max-width: 720px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.curriculo-intro h1 {
+  font-size: 1.8rem;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+/* =========================
+   LAYOUT DE DUAS COLUNAS
+========================= */
+
+.curriculo-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.curriculo-form-panel {
+  flex: 1 1 440px;
+  max-width: 520px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.curriculo-preview-panel {
+  flex: 1 1 560px;
+  position: sticky;
+  top: 20px;
+}
+
+.curriculo-preview-toolbar {
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* =========================
+   SEÇÕES DO FORMULÁRIO
+========================= */
+
+.curriculo-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.curriculo-form-section > h2 {
+  font-size: 0.95rem;
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--tool-border);
+}
+
+.curriculo-form-section .tool-field + .tool-field {
+  margin-top: 0;
+}
+
+.curriculo-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--tool-border);
+}
+
+.curriculo-section-header h2 {
+  font-size: 0.95rem;
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.curriculo-add-btn {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.curriculo-opcional {
+  color: var(--tool-muted);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.curriculo-hint {
+  font-size: 0.82rem;
+  color: var(--tool-muted);
+  line-height: 1.4;
+}
+
+.curriculo-exemplo-btn {
+  align-self: flex-start;
+  margin-top: -2px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--tool-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.curriculo-exemplo-btn:hover {
+  color: var(--tool-accent-hover);
+}
+
+/* Bloco dinâmico (uma experiência ou uma formação) */
+.curriculo-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.curriculo-bloco:first-child {
+  margin-top: 0;
+}
+
+.curriculo-bloco-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.curriculo-bloco-header h3 {
+  font-size: 0.85rem;
+  color: var(--tool-muted);
+  font-weight: 700;
+}
+
+.curriculo-remove-btn {
+  border: 1px solid var(--tool-border);
+  background: transparent;
+  color: var(--tool-muted);
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.curriculo-remove-btn:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* =========================
+   A "FOLHA" DO CURRÍCULO
+   Deliberadamente clara/independente do tema escuro do site.
+========================= */
+
+.curriculo-preview {
+  background: #fdfdfb;
+  color: #1a1a1a;
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  padding: 46px 50px;
+  min-height: 700px;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+}
+
+.curriculo-preview:empty::before {
+  content: "Preencha o formulário ao lado para ver a prévia do seu currículo aqui.";
+  color: #8a8a8a;
+  font-family: "Poppins", Arial, sans-serif;
+  font-style: italic;
+}
+
+.cv-header {
+  border-bottom: 3px solid #1a1a1a;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+
+.cv-header h1 {
+  font-size: 2rem;
+  color: #111111;
+  letter-spacing: 0.01em;
+  margin-bottom: 4px;
+}
+
+.cv-titulo {
+  font-size: 1.05rem;
+  color: #444444;
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.cv-contato {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 0.82rem;
+  color: #333333;
+}
+
+.cv-contato span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cv-contato svg {
+  color: #555555;
+}
+
+.cv-section {
+  margin-top: 20px;
+}
+
+.cv-section h2 {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #111111;
+  border-bottom: 1.5px solid #ccccca;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.cv-resumo {
+  font-size: 0.98rem;
+  color: #262626;
+}
+
+.cv-item {
+  margin-bottom: 14px;
+}
+
+.cv-item:last-child {
+  margin-bottom: 0;
+}
+
+.cv-item-topo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cv-item-topo strong {
+  font-size: 1rem;
+  color: #111111;
+}
+
+.cv-periodo {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 0.78rem;
+  color: #555555;
+  white-space: nowrap;
+}
+
+.cv-item p {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  color: #333333;
+}
+
+.cv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cv-chip {
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 0.78rem;
+  color: #1a1a1a;
+  background: #eeeee9;
+  border: 1px solid #d8d8d2;
+  border-radius: 20px;
+  padding: 4px 12px;
+}
+
+/* =========================
+   TELAS PEQUENAS: empilha os painéis
+========================= */
+
+@media (max-width: 960px) {
+  .curriculo-layout {
+    flex-direction: column;
+  }
+
+  .curriculo-form-panel,
+  .curriculo-preview-panel {
+    max-width: 100%;
+    flex-basis: auto;
+    width: 100%;
+  }
+
+  .curriculo-preview-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .curriculo-preview {
+    padding: 30px 22px;
+  }
+
+  .cv-header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* =========================
+   IMPRESSÃO / SALVAR COMO PDF
+   Some com tudo (header/footer do site, título da página, formulário,
+   botões) e mostra só a folha do currículo, ajustada pra caber numa A4.
+========================= */
+
+@media print {
+
+  #header,
+  #footer {
+    display: none;
+  }
+
+  body,
+  .page-content,
+  .curriculo-section {
+    background: #ffffff !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  .curriculo-intro,
+  .curriculo-form-panel,
+  .curriculo-preview-toolbar,
+  .tool-guide {
+    display: none !important;
+  }
+
+  .curriculo-layout {
+    display: block;
+    max-width: 100%;
+    margin: 0;
+    gap: 0;
+  }
+
+  .curriculo-preview-panel {
+    position: static;
+    width: 100%;
+  }
+
+  .curriculo-preview {
+    box-shadow: none;
+    border-radius: 0;
+    background: #ffffff;
+    color: #000000;
+    min-height: 0;
+    padding: 0;
+    width: 100%;
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+
+  .cv-header {
+    border-bottom-color: #000000;
+  }
+
+  .cv-section {
+    page-break-inside: avoid;
+  }
+
+  .cv-item {
+    page-break-inside: avoid;
+  }
+
+  .cv-chip {
+    background: #ffffff;
+    border: 1px solid #999999;
+    color: #000000;
+  }
+
+  @page {
+    size: A4;
+    margin: 1.5cm;
+  }
+}
